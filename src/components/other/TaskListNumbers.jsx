@@ -1,25 +1,49 @@
 import React from 'react'
 
-const TaskListNumbers = ({data}) => {
+const TaskListNumbers = ({ data }) => {
   return (
-    <div className='flex mt-10 justify-between gap-5 screen'>
-        
-        <div className='rounded-xl w-[45%] py-6 px-9 bg-blue-400'>
-            <h2 className='text-3xl font-bold'>{data.taskCounts.newTask}</h2>
-            <h3 className='text-xl mt-0.5 font-medium'>New Task</h3>
-        </div>
-        <div className='rounded-xl w-[45%] py-6 px-9 bg-green-400'>
-            <h2 className='text-3xl font-bold'>{data.taskCounts.completed}</h2>
-            <h3 className='text-xl mt-0.5 font-medium'>Completed Task</h3>
-        </div>
-        <div className='rounded-xl w-[45%] py-6 px-9 bg-yellow-400 '>
-            <h2 className='text-3xl text-black font-bold'>{data.taskCounts.active}</h2>
-            <h3 className='text-xl mt-0.5 text-black font-medium'>Accepted Task</h3>
-        </div>
-        <div className='rounded-xl w-[45%] py-6 px-9 bg-red-400'>
-            <h2 className='text-3xl font-bold'>{data.taskCounts.failed}</h2>
-            <h3 className='text-xl mt-0.5 font-medium'>Failed Task</h3>
-        </div>
+    <div className='grid grid-cols-1 md:grid-cols-4 gap-5 mt-10'>
+
+      {/* New Task Card */}
+      <div className='rounded-2xl p-6 bg-gradient-to-br from-blue-500 to-blue-700 text-white shadow-lg hover:scale-[1.02] transition-all duration-200'>
+        <h2 className='text-4xl font-bold'>
+          {data.taskCounts.newTask}
+        </h2>
+        <h3 className='text-lg mt-2 font-medium opacity-90'>
+          New Tasks
+        </h3>
+      </div>
+
+      {/* Completed Task Card */}
+      <div className='rounded-2xl p-6 bg-gradient-to-br from-emerald-500 to-green-700 text-white shadow-lg hover:scale-[1.02] transition-all duration-200'>
+        <h2 className='text-4xl font-bold'>
+          {data.taskCounts.completed}
+        </h2>
+        <h3 className='text-lg mt-2 font-medium opacity-90'>
+          Completed Tasks
+        </h3>
+      </div>
+
+      {/* Active Task Card */}
+      <div className='rounded-2xl p-6 bg-gradient-to-br from-yellow-400 to-yellow-600 text-black shadow-lg hover:scale-[1.02] transition-all duration-200'>
+        <h2 className='text-4xl font-bold'>
+          {data.taskCounts.active}
+        </h2>
+        <h3 className='text-lg mt-2 font-medium'>
+          Active Tasks
+        </h3>
+      </div>
+
+      {/* Failed Task Card */}
+      <div className='rounded-2xl p-6 bg-gradient-to-br from-red-500 to-red-700 text-white shadow-lg hover:scale-[1.02] transition-all duration-200'>
+        <h2 className='text-4xl font-bold'>
+          {data.taskCounts.failed}
+        </h2>
+        <h3 className='text-lg mt-2 font-medium opacity-90'>
+          Failed Tasks
+        </h3>
+      </div>
+
     </div>
   )
 }
